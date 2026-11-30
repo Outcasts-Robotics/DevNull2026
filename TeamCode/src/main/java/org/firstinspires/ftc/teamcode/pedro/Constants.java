@@ -89,5 +89,6 @@ public class Constants {
 
     public static final String intakeName = "intake";
 
-    public static final double SixkMotorTPS = 2800;
+    public static final double SixkMotorTPS = 2800; // maximum ticks per second
+    // do rpm based on this (435 RPM)
 }

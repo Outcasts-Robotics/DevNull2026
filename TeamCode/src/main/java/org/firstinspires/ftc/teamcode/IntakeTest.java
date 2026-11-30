@@ -5,39 +5,42 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-
-@TeleOp
+@TeleOp(name = "Intake testing", group = "Test")
 public class IntakeTest extends OpMode {
     Intake intake;
 
     @Override
-    public void init()
-    {
+    public void init() {
         intake = new Intake(hardwareMap);
         telemetry.addLine("Intake Testing Ready");
+        telemetry.addLine("D-Left Analog Press = Outtake  D-Left Trigger = Intake  Hold none to stop");
         telemetry.update();
     }
 
     @Override
-    public void loop()
-    {
-        double currentPower = 0.0;
-        if (gamepad1.right_trigger > 0.1)
-        {
-            currentPower = gamepad1.right_trigger;
-            intake.intake(currentPower);
+    public void loop() {
+        if (gamepad1.dpadUpWasPressed()) {
+            intake.increaseMaxSpeed();
+        }
+        if (gamepad1.dpadDownWasPressed()) {
+            intake.decreaseMaxSpeed();
+        }
+
+        double triggerInput = 0.0;
+        if (gamepad1.left_stick_button) {
+            intake.outtake(1.0);
         } else if (gamepad1.left_trigger > 0.1) {
-            currentPower = gamepad1.left_trigger;
-            intake.outtake(currentPower);
-        } else
-        {
+            triggerInput = gamepad1.left_trigger;
+            intake.intake(triggerInput);
+        } else {
             intake.stop();
         }
 
         intake.update();
 
-        telemetry.addData("Intended Intake Power", "%.2f", currentPower);
-        telemetry.addData("Actual Intake Power", "%.2f", intake.getPower());
+        telemetry.addData("Calibrated Max Speed", "%.2f", intake.getMaxSpeed());
+        telemetry.addData("Trigger Input", "%.2f", triggerInput);
+        telemetry.addData("Actual Motor Power", "%.2f", intake.getPower());
         telemetry.update();
     }
 }

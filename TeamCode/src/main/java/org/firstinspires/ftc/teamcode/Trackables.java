@@ -26,7 +26,8 @@ public class Trackables {
     public enum ShooterState{
         DEFAULT,
         REV_UP,
-        SHOOT
+        SHOOT,
+        SLOW_DOWN
     }
     public Trackables(Side startingSide){
         Trackables.side = startingSide;

@@ -12,6 +12,9 @@ public class Intake {
     private double targetPower = 0.0;
     private double lastPower = Double.NaN;
 
+    private double maxSpeed = 0.85;
+    private static final double SPEED_INCREMENT = 0.05;
+
     public Intake(HardwareMap hardwareMap) {
 
         intakeMotor = hardwareMap.get(DcMotorEx.class, Constants.intakeName);
@@ -22,20 +25,37 @@ public class Intake {
     }
 
     public void intake(double power) {
-        targetPower = Math.abs(power);
+        targetPower = Math.abs(power) * maxSpeed;
     }
 
     public void outtake(double power) {
-        targetPower = -Math.abs(power);
+        targetPower = -Math.abs(power) * maxSpeed;
     }
 
     public void stop() {
         targetPower = 0.0;
     }
 
+    public void setMaxSpeed(double speed) {
+        maxSpeed = Math.max(0.0, Math.min(1.0, speed));
+    }
+
+    public void increaseMaxSpeed() {
+        setMaxSpeed(maxSpeed + SPEED_INCREMENT);
+    }
+
+    public void decreaseMaxSpeed() {
+        setMaxSpeed(maxSpeed - SPEED_INCREMENT);
+    }
+
+    public double getMaxSpeed() {
+        return maxSpeed;
+    }
+
     public double getPower() {
         return targetPower;
     }
+
 
     public void update() {
 

@@ -9,7 +9,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.bylazar.telemetry.PanelsTelemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-@TeleOp
+
+@TeleOp(name = "Single Shooter Testing", group = "Test")
 public class SingleShooterTest extends LinearOpMode {
 
     @Override

@@ -7,25 +7,20 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.robot.RobotState;
-
-
-
-
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-
-
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-
-
-
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "TeleOp", name= "OpMode")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "Actual TeleOp", name= "OpMode")
 public class TeleOp extends OpMode {
     Follower follower;
     Shooter launcher;
     TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     Trackables trackables;
+    Transfer transfer;
+    Intake intake;
 
 
     private RobotState currentRobotState = RobotState.UNKNOWN;
@@ -39,11 +34,9 @@ public class TeleOp extends OpMode {
 
         follower = Constants.create(hardwareMap);
         trackables = new Trackables(Trackables.Side.BLUE);
-        launcher = new Shooter(hardwareMap);
+        launcher = new Shooter(hardwareMap, transfer);
         currentRobotState = RobotState.INIT;
-
-
-
+        
     }
 
 
