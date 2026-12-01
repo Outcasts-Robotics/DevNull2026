@@ -33,5 +33,15 @@ public class TransferTest extends OpMode {
                 isOn = true;
             }
         }
+
+        if (gamepad1.bWasPressed()) {
+            if (isOn) {
+                transfer.toggleOff();
+                isOn = false;
+            } else {
+                transfer.toggleRoll();
+                isOn = true;
+            }
+        }
     }
 }
