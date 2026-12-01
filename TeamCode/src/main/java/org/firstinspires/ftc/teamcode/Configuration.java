@@ -10,4 +10,6 @@ public class Configuration {
     public static double SHOOTER_KD = .8;
     public static double SHOOTER_KF = .5;
     public static double shooterTestCoeff = .6;
+
+    public static double transferPowerDefault = .75;
 }

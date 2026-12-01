@@ -172,40 +172,40 @@ public class Shooter {
         return Trackables.state;
     }
 
-    public void toggleAutoAim() {
-        autoAimEnabled = !autoAimEnabled;
-    }
-
-    public boolean isAutoAimEnabled() {
-        return autoAimEnabled;
-    }
-
-    public void setTurretAngle(double angle) {
-        if (turretMotor != null) {
-            double minTurretAngle = -140.0;
-            double maxTurretAngle = 140.0; // change based on what turret was built too!!!
-            currentTurretAngle = Math.max(minTurretAngle, Math.min(maxTurretAngle, angle));
-            turretMotor.setTargetPosition((int) (currentTurretAngle * (Constants.TURRET_TICKS_PER_REV / 360.0)));
-        }
-    }
+//    public void toggleAutoAim() {
+//        autoAimEnabled = !autoAimEnabled;
+//    }
+//
+//    public boolean isAutoAimEnabled() {
+//        return autoAimEnabled;
+//    }
+//
+//    public void setTurretAngle(double angle) {
+//        if (turretMotor != null) {
+//            double minTurretAngle = -140.0;
+//            double maxTurretAngle = 140.0; // change based on what turret was built too!!!
+//            currentTurretAngle = Math.max(minTurretAngle, Math.min(maxTurretAngle, angle));
+//            turretMotor.setTargetPosition((int) (currentTurretAngle * (Constants.TURRET_TICKS_PER_REV / 360.0)));
+//        }
+//    }
 
     public void manualTurret(double leftTrigger, double rightTrigger) {
         double delta = rightTrigger - leftTrigger;
         if (Math.abs(delta) > 0.05) {
             autoAimEnabled = false;
-            setTurretAngle(currentTurretAngle + (delta * MANUAL_TURRET_DEG_PER_LOOP));
+            // setTurretAngle(currentTurretAngle + (delta * MANUAL_TURRET_DEG_PER_LOOP));
         }
     }
 
-    public void trackTag(Vision vision, double yawSpeed) {
-        if (turretMotor == null || !autoAimEnabled) return;
-        ArrayList<AprilTagDetection> detections = vision.getDetections(yawSpeed);
-        if (!detections.isEmpty()) {
-            AprilTagDetection detection = detections.get(0);
-            if (detection != null && detection.ftcPose != null) {
-                setTurretAngle(detection.ftcPose.yaw);
-                // setTurretAngle(currentTurretAngle + detection.ftcPose.yaw); this is solely for if camera is being used & is on the turret itself
-            }
-        }
-    }
+//    public void trackTag(Vision vision, double yawSpeed) {
+//        if (turretMotor == null || !autoAimEnabled) return;
+//        ArrayList<AprilTagDetection> detections = vision.getDetections(yawSpeed);
+//        if (!detections.isEmpty()) {
+//            AprilTagDetection detection = detections.get(0);
+//            if (detection != null && detection.ftcPose != null) {
+//                setTurretAngle(detection.ftcPose.yaw);
+//                // setTurretAngle(currentTurretAngle + detection.ftcPose.yaw); this is solely for if camera is being used & is on the turret itself
+//            }
+//        }
+//    }
 }
