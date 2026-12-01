@@ -8,7 +8,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 @TeleOp
 public class TransferTest extends OpMode {
     Transfer transfer;
-    boolean aButtonPrev = false;
+    boolean isOn = false;
+
     @Override
     public void init() {
         transfer = new Transfer(hardwareMap);
@@ -22,11 +23,13 @@ public class TransferTest extends OpMode {
             telemetry.addData("Parameters", command[1]);
         }
         telemetry.update();
-        if(!aButtonPrev && gamepad1.a){
-            if(transfer.isBusy()){
+        if(gamepad1.aWasPressed()){
+            is (isOn) {
                 transfer.toggleOff();
-            }else{
+                isOn = false;
+            } else {
                 transfer.toggleMotor(Configuration.transferPowerDefault);
+                isOn = true;
             }
         }
 
