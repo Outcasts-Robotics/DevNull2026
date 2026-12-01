@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+
 @TeleOp
 public class TransferTest extends OpMode {
     Transfer transfer;
@@ -23,8 +24,8 @@ public class TransferTest extends OpMode {
             telemetry.addData("Parameters", command[1]);
         }
         telemetry.update();
-        if(gamepad1.aWasPressed()){
-            is (isOn) {
+        if (gamepad1.aWasPressed()) {
+            if (isOn) {
                 transfer.toggleOff();
                 isOn = false;
             } else {
@@ -32,8 +33,5 @@ public class TransferTest extends OpMode {
                 isOn = true;
             }
         }
-
-        aButtonPrev = gamepad1.a;
-
     }
 }
