@@ -23,9 +23,7 @@ public class TransferTest extends OpMode {
         }
         telemetry.update();
 
-        if(gamepad1.a && !aButtonPrev){
-            transfer.runTransfer(1, .5);
-        }
-        aButtonPrev = gamepad1.a;
+        aButtonPrev = aButtonPrev;
+        transfer.toggleMotor(Configuration.transferPowerDefault);
     }
 }

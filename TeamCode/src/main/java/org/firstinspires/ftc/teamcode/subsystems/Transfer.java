@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -18,15 +19,19 @@ public class Transfer {
     boolean toggleBool = false;
     public Transfer(HardwareMap hardwareMap) {
         transferMotor = hardwareMap.get(DcMotorEx.class, Constants.transferName);
+        transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         transferMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         transferMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         time = new ElapsedTime();
         time.reset();
 
     }
-    public void runTransfer(int seconds, double power){
-        String[] timeCommand = { "timeRun", String.valueOf(seconds), String.valueOf(power)};
-        commands.add(timeCommand);
+
+    public ArrayList<String[]> getCommands() {
+        return commands;
+    }
+    public boolean isBusy(){
+        return transferMotor.isBusy();
     }
 
     public void clearCommands(){
