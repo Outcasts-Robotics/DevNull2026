@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.configurables.annotations.Configurable;
 
+import org.opencv.core.Mat;
+
 // Class for Panels configurables
 @Configurable
 public class Configuration {
@@ -19,5 +21,9 @@ public class Configuration {
     public static double INTAKE_MAX_POWER = 0.9;
     public static double INTAKE_POWER = .7;
     public static double INTAKE_POWER_INCREMENT = 0.05;
+
+    // General TeleOp
+
+    public static double TELEOP_STARTING_HEADING_RADIANS = Math.PI/2;
 
 }

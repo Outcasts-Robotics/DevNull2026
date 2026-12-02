@@ -49,10 +49,13 @@ public class Transfer {
         commands.add(command);
     }
 
-    public void toggleRoll() {
-        String[] command = {"roll", "0"};
+
+    public void runTime(double time, double power) {
+        String[] command = {"timeRun", Double.toString(time), Double.toString(power)};
         commands.add(command);
     }
+
+
 
     public void toggleOff() {
         toggleMotor(0);
@@ -73,7 +76,7 @@ public class Transfer {
 
         switch (currentCommand[0]) {
             case "timeRun":
-                int seconds = Integer.parseInt(currentCommand[1]);
+                double seconds = Double.parseDouble(currentCommand[1]);
                 if (isRunningCommand) {
                     if (time.seconds() > seconds) {
                         isRunningCommand = false;
