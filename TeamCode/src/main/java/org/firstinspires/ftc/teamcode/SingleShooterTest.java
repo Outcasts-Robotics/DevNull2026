@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.telemetry.TelemetryManager;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -36,9 +35,9 @@ public class SingleShooterTest extends LinearOpMode {
                             Configuration.SHOOTER_KF));
             double tgtVel = 0;
             if (gamepad1.a) {
-                tgtVel = Constants.SixkMotorTPS * -Configuration.shooterTestCoeff;
+                tgtVel = Constants.SixkMotorTPS * -Configuration.SHOOTER_TEST_COEFF;
             } else if (gamepad1.b) {
-                tgtVel = Constants.SixkMotorTPS * Configuration.shooterTestCoeff ;
+                tgtVel = Constants.SixkMotorTPS * Configuration.SHOOTER_TEST_COEFF;
             } else {
                 tgtVel = 20;
             }

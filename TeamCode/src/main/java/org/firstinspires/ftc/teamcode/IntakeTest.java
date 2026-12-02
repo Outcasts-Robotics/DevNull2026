@@ -20,25 +20,25 @@ public class IntakeTest extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.dpadUpWasPressed()) {
-            intake.increaseMaxSpeed();
+            intake.increasePower();
         }
         if (gamepad1.dpadDownWasPressed()) {
-            intake.decreaseMaxSpeed();
+            intake.decreasePower();
         }
 
         double triggerInput = 0.0;
         if (gamepad1.left_stick_button) {
-            intake.outtake(1.0);
+            intake.outtake();
         } else if (gamepad1.left_trigger > 0.1) {
             triggerInput = gamepad1.left_trigger;
-            intake.intake(triggerInput);
+            intake.intake();
         } else {
             intake.stop();
         }
 
         intake.update();
 
-        telemetry.addData("Calibrated Max Speed", "%.2f", intake.getMaxSpeed());
+        telemetry.addData("Calibrated Max Speed", "%.2f", intake.getPower());
         telemetry.addData("Trigger Input", "%.2f", triggerInput);
         telemetry.addData("Actual Motor Power", "%.2f", intake.getPower());
         telemetry.update();

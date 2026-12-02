@@ -30,7 +30,7 @@ public class Shooter {
 
     private boolean transferRunning = false;
     private boolean isAtTargetRPM = false;
-    private boolean autoAimEnabled = true;
+    private boolean autoAimEnabled = false;
 
     private double currentTurretAngle = 0.0;
     private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;

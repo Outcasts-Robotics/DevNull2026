@@ -4,16 +4,16 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.Configuration;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Intake {
 
     private final DcMotorEx intakeMotor;
-    private double targetPower = 0.0;
-    private double lastPower = Double.NaN;
+    private double targetPower;
+    private boolean isOn = false;
+    private boolean isDirty = true;
 
-    private double maxSpeed = 0.85;
-    private static final double SPEED_INCREMENT = 0.05;
 
     public Intake(HardwareMap hardwareMap) {
 
@@ -21,35 +21,43 @@ public class Intake {
         intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        targetPower = Configuration.INTAKE_POWER;
 
     }
 
-    public void intake(double power) {
-        targetPower = Math.abs(power) * maxSpeed;
+    public void intake() {
+        targetPower = Math.abs(targetPower);
+        isOn = true;
+        isDirty = true;
     }
 
-    public void outtake(double power) {
-        targetPower = -Math.abs(power) * maxSpeed;
+    public void outtake() {
+        targetPower = -Math.abs(targetPower);
+        isOn = true;
+        isDirty = true;
     }
 
     public void stop() {
-        targetPower = 0.0;
+        isOn = false;
+        isDirty = true;
     }
 
-    public void setMaxSpeed(double speed) {
-        maxSpeed = Math.max(0.0, Math.min(1.0, speed));
+    public void increasePower() {
+        if (targetPower > 0) {
+            targetPower = Math.min(targetPower + Configuration.INTAKE_POWER_INCREMENT, Configuration.INTAKE_MAX_POWER);
+        } else if (targetPower < 0) {
+            targetPower = Math.max(targetPower - Configuration.INTAKE_POWER_INCREMENT, -Configuration.INTAKE_MAX_POWER);
+        }
+        isDirty = true;
     }
 
-    public void increaseMaxSpeed() {
-        setMaxSpeed(maxSpeed + SPEED_INCREMENT);
-    }
-
-    public void decreaseMaxSpeed() {
-        setMaxSpeed(maxSpeed - SPEED_INCREMENT);
-    }
-
-    public double getMaxSpeed() {
-        return maxSpeed;
+    public void decreasePower() {
+        if (targetPower > 0) {
+            targetPower = Math.max(targetPower - Configuration.INTAKE_POWER_INCREMENT, 0.1);
+        } else if (targetPower < 0) {
+            targetPower = Math.min(targetPower + Configuration.INTAKE_POWER_INCREMENT, 0.1);
+        }
+        isDirty = true;
     }
 
     public double getPower() {
@@ -58,10 +66,14 @@ public class Intake {
 
 
     public void update() {
-
-        if (Double.isNaN(lastPower) || Math.abs(targetPower - lastPower) > 1e-4) {
-            intakeMotor.setPower(targetPower);
-            lastPower = targetPower;
+        if (!isDirty) {
+            return;
         }
+        if (isOn) {
+            intakeMotor.setPower(targetPower);
+        } else {
+            intakeMotor.setPower(0);
+        }
+        isDirty = false;
     }
 }

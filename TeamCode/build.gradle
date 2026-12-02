@@ -41,5 +41,5 @@ repositories {
 }
 dependencies {
     implementation project(':FtcRobotController')
-    implementation 'com.bylazar:fullpanels:1.0.19'
+    implementation 'com.bylazar:fullpanels:1.0.20'
 }
