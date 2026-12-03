@@ -83,12 +83,12 @@ public class Constants {
     // Focals (pixels) - Fx: 906.25 Fy: 906.25
     // Optical center - Cx: 636.238 Cy: 339.804
 
-    public static final String  shooterName = "shooter";
-    public static final String  turretName = "turret";
+    public static final String  shooterName = "shooter"; // shooter motors name
+    public static final String  turretName = "turret"; // turret motors name, unused for now
 
-    public static final String transferName = "transfer";
+    public static final String transferName = "transfer"; // transfer motors name
 
-    public static final String intakeName = "intake";
+    public static final String intakeName = "intake"; // intake motors name
 
     public static final double SixkMotorTPS = 2800; // maximum ticks per second
     // do rpm based on this (435 RPM)
