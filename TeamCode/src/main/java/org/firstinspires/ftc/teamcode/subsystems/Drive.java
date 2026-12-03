@@ -16,7 +16,7 @@ public class Drive {
     private final DoubleSupplier yawInRadProvider;
     private boolean fieldCentric = true;
 
-    public Drive(HardwareMap hardwareMap, DoubleSupplier yawInRadProvider){
+    public Drive(HardwareMap hardwareMap, DoubleSupplier yawInRadProvider) {
         this.frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
         this.frontRight = hardwareMap.get(DcMotor.class, "frontRight");
         this.backLeft = hardwareMap.get(DcMotor.class, "backLeft");
@@ -50,6 +50,7 @@ public class Drive {
         backLeft.setPower((forward - strafe + rotate) / denominator);
         backRight.setPower((forward + strafe - rotate) / denominator);
     }
+
     public void toggleFieldCentric() {
         fieldCentric = !fieldCentric;
     }

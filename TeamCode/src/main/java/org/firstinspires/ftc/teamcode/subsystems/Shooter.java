@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Configuration;
@@ -15,7 +16,7 @@ import java.util.ArrayList;
 
 public class Shooter {
     private final DcMotorEx shooterMotor;
-    private final DcMotorEx turretMotor;
+    // private final DcMotorEx turretMotor;
     private final Transfer transfer;
 
     private final ElapsedTime launcherTimer = new ElapsedTime();
@@ -23,17 +24,18 @@ public class Shooter {
     private final ElapsedTime revTimeoutTimer = new ElapsedTime();
 
     private static final double SHOOTER_TICKS_PER_REV = 384.5;
-    private static final double OPTIMAL_RPM = 315.0;
     private static final double RPM_TOLERANCE = 15.0;
     private static final double RPM_STEP = 5.0;
-    private double targetRPM = OPTIMAL_RPM;
+    private double targetRPM = Configuration.SHOOTER_OPTIMAL_RPM;
+
+    Servo gateServo;
 
     private boolean transferRunning = false;
     private boolean isAtTargetRPM = false;
-    private boolean autoAimEnabled = false;
-
-    private double currentTurretAngle = 0.0;
-    private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;
+//    private boolean autoAimEnabled = false;
+//
+//    private double currentTurretAngle = 0.0;
+//    private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;
 
     private static final double SETTLE_TIME = 0.15;
     private static final double REV_TIMEOUT = 1.5;
@@ -44,7 +46,7 @@ public class Shooter {
     public Shooter(HardwareMap hardwareMap, Transfer transfer) {
         this.transfer = transfer;
         shooterMotor = hardwareMap.get(DcMotorEx.class, Constants.shooterName);
-        turretMotor = hardwareMap.tryGet(DcMotorEx.class, Constants.turretName);
+        // turretMotor = hardwareMap.tryGet(DcMotorEx.class, Constants.turretName);
 
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -58,13 +60,17 @@ public class Shooter {
                 )
         );
 
-        if (turretMotor != null) {
-            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            turretMotor.setTargetPosition(0);
-            turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            turretMotor.setPower(0.5);
-        }
+
+        this.gateServo = hardwareMap.get(Servo.class, "gate");
+        gateServo.setPosition(Configuration.SHOOTER_SERVO_CLOSE_POS);
+
+//        if (turretMotor != null) {
+//            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//            turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+//            turretMotor.setTargetPosition(0);
+//            turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//            turretMotor.setPower(0.5);
+//        }
     }
 
     public void update() {
@@ -74,7 +80,9 @@ public class Shooter {
     public void updateLauncherState() {
         switch (Trackables.state) {
             case DEFAULT:
-                shooterMotor.setPower(0);
+                if (shooterMotor.getPower() != 0) {
+                    shooterMotor.setPower(0);
+                }
                 break;
 
             case REV_UP:
@@ -93,7 +101,8 @@ public class Shooter {
                     Trackables.state = Trackables.ShooterState.SHOOT;
                     launcherTimer.reset();
                     if (transfer != null) {
-                        double transferPower = Math.max(0.45, Math.min(0.85, (targetRPM / OPTIMAL_RPM) * 0.85));
+                        double transferPower = Math.max(0.45, Math.min(0.85, (targetRPM / Configuration.SHOOTER_OPTIMAL_RPM) * 0.85));
+                        gateServo.setPosition(Configuration.SHOOTER_SERVO_OPEN_POS);
                         transfer.toggleMotor(transferPower);
                     }
                     transferRunning = true;
@@ -112,6 +121,7 @@ public class Shooter {
                 if (launcherTimer.seconds() >= HOLD_DURATION) {
                     Trackables.state = Trackables.ShooterState.SLOW_DOWN;
                     launcherTimer.reset();
+                    gateServo.setPosition(Configuration.SHOOTER_SERVO_CLOSE_POS);
                 }
                 break;
 
@@ -136,7 +146,7 @@ public class Shooter {
     }
 
     public void increaseRPM() {
-        targetRPM = Math.min(OPTIMAL_RPM, targetRPM + RPM_STEP);
+        targetRPM = Math.min(Configuration.SHOOTER_OPTIMAL_RPM, targetRPM + RPM_STEP);
     }
 
     public void decreaseRPM() {
@@ -189,13 +199,13 @@ public class Shooter {
 //        }
 //    }
 
-    public void manualTurret(double leftTrigger, double rightTrigger) {
-        double delta = rightTrigger - leftTrigger;
-        if (Math.abs(delta) > 0.05) {
-            autoAimEnabled = false;
-            // setTurretAngle(currentTurretAngle + (delta * MANUAL_TURRET_DEG_PER_LOOP));
-        }
-    }
+//    public void manualTurret(double leftTrigger, double rightTrigger) {
+//        double delta = rightTrigger - leftTrigger;
+//        if (Math.abs(delta) > 0.05) {
+//            autoAimEnabled = false;
+//            // setTurretAngle(currentTurretAngle + (delta * MANUAL_TURRET_DEG_PER_LOOP));
+//        }
+//    }
 
 //    public void trackTag(Vision vision, double yawSpeed) {
 //        if (turretMotor == null || !autoAimEnabled) return;

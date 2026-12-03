@@ -56,7 +56,6 @@ public class Transfer {
     }
 
 
-
     public void toggleOff() {
         toggleMotor(0);
     }
