@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "Actual TeleOp", name= "OpMode")
 public class TeleOp extends OpMode {
     Shooter launcher;
     TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();

@@ -55,13 +55,17 @@ public class Intake {
         if (targetPower > 0) {
             targetPower = Math.max(targetPower - Configuration.INTAKE_POWER_INCREMENT, 0.1);
         } else if (targetPower < 0) {
-            targetPower = Math.min(targetPower + Configuration.INTAKE_POWER_INCREMENT, 0.1);
+            targetPower = Math.min(targetPower + Configuration.INTAKE_POWER_INCREMENT, -0.1);
         }
         isDirty = true;
     }
 
     public double getPower() {
         return targetPower;
+    }
+
+    public double getActualPower() {
+        return isOn ? targetPower : 0.0;
     }
 
 

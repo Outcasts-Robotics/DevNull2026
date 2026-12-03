@@ -40,7 +40,7 @@ public class IntakeTest extends OpMode {
 
         telemetry.addData("Calibrated Max Speed", "%.2f", intake.getPower());
         telemetry.addData("Trigger Input", "%.2f", triggerInput);
-        telemetry.addData("Actual Motor Power", "%.2f", intake.getPower());
+        telemetry.addData("Actual Motor Power", "%.2f", intake.getActualPower());
         telemetry.update();
     }
 }
