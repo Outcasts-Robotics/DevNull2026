@@ -29,7 +29,7 @@ public class TransferTest extends OpMode {
                 transfer.toggleOff();
                 isOn = false;
             } else {
-                transfer.toggleMotor(Configuration.transferPowerDefault);
+                transfer.toggleMotor(Configuration.TRANSFER_POWER_DEFAULT);
                 isOn = true;
             }
         }
@@ -39,7 +39,7 @@ public class TransferTest extends OpMode {
                 transfer.toggleOff();
                 isOn = false;
             } else {
-                transfer.toggleRoll();
+                transfer.runTime(1.0, Configuration.TRANSFER_POWER_DEFAULT);
                 isOn = true;
             }
         }
