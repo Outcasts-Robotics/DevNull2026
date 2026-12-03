@@ -24,18 +24,25 @@ public class TeleOp extends OpMode {
     Intake intake;
     Drive drive;
 
-    PinpointLocalizer localizer = new PinpointLocalizer(hardwareMap, Constants.localizerConfig);
+    PinpointLocalizer localizer;
 
     RobotTaskState currentState = RobotTaskState.DEFAULT;
     @Override
     public void init() {
+        localizer = new PinpointLocalizer(hardwareMap, Constants.localizerConfig);
         localizer.reset();
         localizer.setHeading(Configuration.TELEOP_STARTING_HEADING_RADIANS);
+
+        transfer = new Transfer(hardwareMap);
+        intake = new Intake(hardwareMap);
+        drive = new Drive(hardwareMap, () -> localizer.pose().heading());
         launcher = new Shooter(hardwareMap, transfer);
     }
 
     @Override
     public void loop() {
+
+        localizer.update();
 
         if(gamepad1.left_trigger_pressed && gamepad1.leftTriggerWasPressed()){
             intake.intake();
@@ -54,9 +61,10 @@ public class TeleOp extends OpMode {
 
 
 
-        drive.control(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
+        drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         transfer.update();
         intake.update();
+        launcher.update();
 
     }
 }
