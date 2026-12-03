@@ -18,7 +18,7 @@ public class Intake {
     public Intake(HardwareMap hardwareMap) {
 
         intakeMotor = hardwareMap.get(DcMotorEx.class, Constants.intakeName);
-        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotorEx.Direction.REVERSE);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         targetPower = Configuration.INTAKE_POWER;

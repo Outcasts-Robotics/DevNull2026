@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "OLD TeleOp", name= "OpMode")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "OLD TeleOp", name= "TeleOpOld")
 public class TeleOpOld extends OpMode {
     Follower follower;
     Shooter launcher;
