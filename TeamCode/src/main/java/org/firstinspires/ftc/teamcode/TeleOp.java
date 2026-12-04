@@ -46,17 +46,17 @@ public class TeleOp extends OpMode {
 
         localizer.update();
 
-        if (gamepad1.left_trigger_pressed && gamepad1.leftTriggerWasPressed()) {
+        if (gamepad1.left_trigger_pressed && gamepad1.leftTriggerWasPressed() && Trackables.state  == Trackables.ShooterState.DEFAULT) {
             intake.intake();
-            transfer.toggleMotor(Constants.SixkMotorTPS * .7);
+            transfer.toggleMotor(.7);
         } else if (gamepad1.leftTriggerWasReleased()) {
             intake.stop();
             transfer.toggleOff();
         }
 
-        if (gamepad1.leftBumperWasPressed() && gamepad1.left_bumper) {
+        if (gamepad1.leftBumperWasPressed() && gamepad1.left_bumper && Trackables.state == Trackables.ShooterState.DEFAULT) {
             intake.outtake();
-            transfer.toggleMotor(-Constants.SixkMotorTPS * .7);
+            transfer.toggleMotor(- .7);
         } else if (gamepad1.leftBumperWasReleased()) {
             intake.stop();
             transfer.toggleOff();
@@ -84,7 +84,6 @@ public class TeleOp extends OpMode {
 
 
         drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        launcher.update();
         transfer.update();
         intake.update();
         launcher.update();

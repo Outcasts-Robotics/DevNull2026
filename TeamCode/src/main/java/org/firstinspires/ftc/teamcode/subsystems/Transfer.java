@@ -33,10 +33,6 @@ public class Transfer {
         return commands;
     }
 
-    public boolean isBusy() {
-        return transferMotor.isBusy();
-    }
-
     public void clearCommands() {
         commands.clear();
         isRunningCommand = false;
@@ -90,16 +86,16 @@ public class Transfer {
                 }
                 break;
 
-            case "roll":
-                transferMotor.setVelocity(Math.PI, AngleUnit.RADIANS);
             case "toggle":
                 double power = Double.parseDouble(currentCommand[1]);
                 transferMotor.setPower(power);
-                commands.remove(0);
                 if (power == 0) {
                     toggleBool = false;
+                    clearCommands();
+
                 } else {
                     toggleBool = true;
+                    commands.remove(0);
                 }
                 break;
             default:

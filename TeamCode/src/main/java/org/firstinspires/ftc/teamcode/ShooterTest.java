@@ -40,8 +40,7 @@ public class ShooterTest extends OpMode {
             manualTransferActive = false;
         }
 
-        shooter.manualTurret(gamepad2.left_trigger, gamepad2.right_trigger); // manual
-
+        // shooter.manualTurret(gamepad2.left_trigger, gamepad2.right_trigger); // manual
         if (Trackables.state == Trackables.ShooterState.DEFAULT) {
             if (gamepad2.dpad_left) {
                 transfer.toggleMotor(0.35);

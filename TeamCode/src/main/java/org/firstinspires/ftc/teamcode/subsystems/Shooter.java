@@ -176,6 +176,7 @@ public class Shooter {
         if (transfer != null) {
             transfer.toggleOff();
         }
+        gateServo.setPosition(Configuration.SHOOTER_SERVO_CLOSE_POS);
     }
 
     public Trackables.ShooterState getLauncherState() {
