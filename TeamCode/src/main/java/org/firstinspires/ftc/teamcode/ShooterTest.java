@@ -4,17 +4,18 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
 @TeleOp(name = "Transfer & shooter test, full thing", group = "Test")
 public class ShooterTest extends OpMode {
 
-    private Transfer transfer;
+    private TransferNewish transfer;
     private Shooter shooter;
     private boolean manualTransferActive = false;
 
     @Override
     public void init() {
-        transfer = new Transfer(hardwareMap);
+        transfer = new TransferNewish(hardwareMap);
         shooter = new Shooter(hardwareMap, transfer);
         Trackables.state = Trackables.ShooterState.DEFAULT;
 
@@ -36,23 +37,23 @@ public class ShooterTest extends OpMode {
 
         if (gamepad1.optionsWasPressed()) { // THIS IS EMERGENCY STOP
             shooter.stopLaunchSequence();
-            transfer.clearCommands();
+            transfer.stop();
             manualTransferActive = false;
         }
 
         // shooter.manualTurret(gamepad2.left_trigger, gamepad2.right_trigger); // manual
         if (Trackables.state == Trackables.ShooterState.DEFAULT) {
             if (gamepad2.dpad_left) {
-                transfer.toggleMotor(0.35);
+                transfer.requestPower(0.35);
                 manualTransferActive = true;
             } else if (gamepad2.dpad_right) {
-                transfer.toggleMotor(-0.35);
+                transfer.requestPower(-0.35);
                 manualTransferActive = true;
             } else if (gamepad2.x) {
-                transfer.toggleMotor(0.85);
+                transfer.requestPower(0.85);
                 manualTransferActive = true;
             } else if (manualTransferActive) {
-                transfer.toggleOff();
+                transfer.stop();
                 manualTransferActive = false;
             }
         }
@@ -70,7 +71,7 @@ public class ShooterTest extends OpMode {
     @Override
     public void stop() {
         Trackables.state = Trackables.ShooterState.DEFAULT;
-        transfer.clearCommands();
+        transfer.stop();
         shooter.update();
     }
 }

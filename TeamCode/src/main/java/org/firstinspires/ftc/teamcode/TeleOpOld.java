@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "OLD TeleOp", name= "TeleOpOld")
 public class TeleOpOld extends OpMode {
@@ -19,7 +20,7 @@ public class TeleOpOld extends OpMode {
     Shooter launcher;
     TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     Trackables trackables;
-    Transfer transfer;
+    TransferNewish transfer;
     Intake intake;
 
 

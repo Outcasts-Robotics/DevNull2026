@@ -15,12 +15,13 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
+import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "Actual TeleOp", name = "OpMode")
 public class TeleOp extends OpMode {
     Shooter launcher;
     TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
-    Transfer transfer;
+    TransferNewish transfer;
     Intake intake;
     Drive drive;
 
@@ -32,7 +33,7 @@ public class TeleOp extends OpMode {
         localizer.reset();
         localizer.setHeading(Configuration.TELEOP_STARTING_HEADING_RADIANS);
 
-        transfer = new Transfer(hardwareMap);
+        transfer = new TransferNewish(hardwareMap);
         intake = new Intake(hardwareMap);
         drive = new Drive(hardwareMap, () -> localizer.pose().heading());
         launcher = new Shooter(hardwareMap, transfer);
@@ -46,21 +47,24 @@ public class TeleOp extends OpMode {
 
         localizer.update();
 
-        if (gamepad1.left_trigger_pressed && gamepad1.leftTriggerWasPressed() && Trackables.state  == Trackables.ShooterState.DEFAULT) {
+        if (gamepad1.left_trigger_pressed) {
             intake.intake();
-            transfer.toggleMotor(.7);
-        } else if (gamepad1.leftTriggerWasReleased()) {
+        } else if (gamepad1.left_bumper) {
+            intake.outtake();
+        } else {
             intake.stop();
-            transfer.toggleOff();
         }
 
-        if (gamepad1.leftBumperWasPressed() && gamepad1.left_bumper && Trackables.state == Trackables.ShooterState.DEFAULT) {
-            intake.outtake();
-            transfer.toggleMotor(- .7);
-        } else if (gamepad1.leftBumperWasReleased()) {
-            intake.stop();
-            transfer.toggleOff();
+        if (Trackables.state == Trackables.ShooterState.DEFAULT) {
+            if (gamepad1.left_trigger_pressed) {
+                transfer.requestPower(0.7);
+            } else if (gamepad1.left_bumper) {
+                transfer.requestPower(-0.7);
+            } else {
+                transfer.stop();
+            }
         }
+
 
         if (gamepad1.rightTriggerWasPressed()) {
             drive.toggleFieldCentric();
@@ -84,9 +88,9 @@ public class TeleOp extends OpMode {
 
 
         drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        transfer.update();
         intake.update();
         launcher.update();
+        transfer.update();
 
         telemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
         telemetry.addData("Shooter RPM", launcher.getShooterRPM());

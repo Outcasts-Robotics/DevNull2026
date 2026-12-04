@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class Shooter {
     private final DcMotorEx shooterMotor;
     // private final DcMotorEx turretMotor;
-    private final Transfer transfer;
+    private final TransferNewish transfer;
 
     private final ElapsedTime launcherTimer = new ElapsedTime();
     private final ElapsedTime settleTimer = new ElapsedTime();
@@ -43,7 +43,7 @@ public class Shooter {
     private static final double HOLD_DURATION = 1.0;
     private static final double SLOWDOWN_DURATION = 0.4;
 
-    public Shooter(HardwareMap hardwareMap, Transfer transfer) {
+    public Shooter(HardwareMap hardwareMap, TransferNewish transfer) {
         this.transfer = transfer;
         shooterMotor = hardwareMap.get(DcMotorEx.class, Constants.shooterName);
         // turretMotor = hardwareMap.tryGet(DcMotorEx.class, Constants.turretName);
@@ -88,6 +88,8 @@ public class Shooter {
             case REV_UP:
                 setShooterRPM(targetRPM);
 
+                if (transfer != null) transfer.stop();
+
                 if (Math.abs(getShooterRPM() - targetRPM) <= RPM_TOLERANCE) {
                     if (!isAtTargetRPM) {
                         isAtTargetRPM = true;
@@ -103,7 +105,7 @@ public class Shooter {
                     if (transfer != null) {
                         double transferPower = Math.max(0.45, Math.min(0.85, (targetRPM / Configuration.SHOOTER_OPTIMAL_RPM) * 0.85));
                         gateServo.setPosition(Configuration.SHOOTER_SERVO_OPEN_POS);
-                        transfer.toggleMotor(transferPower);
+                        transfer.requestPower(transferPower);
                     }
                     transferRunning = true;
                 }
@@ -114,7 +116,7 @@ public class Shooter {
 
                 if (transferRunning && launcherTimer.seconds() >= TRANSFER_DURATION) {
                     if (transfer != null) {
-                        transfer.toggleOff();
+                        transfer.stop();
                     }
                     transferRunning = false;
                 }
@@ -174,7 +176,7 @@ public class Shooter {
         isAtTargetRPM = false;
         shooterMotor.setPower(0);
         if (transfer != null) {
-            transfer.toggleOff();
+            transfer.stop();
         }
         gateServo.setPosition(Configuration.SHOOTER_SERVO_CLOSE_POS);
     }
