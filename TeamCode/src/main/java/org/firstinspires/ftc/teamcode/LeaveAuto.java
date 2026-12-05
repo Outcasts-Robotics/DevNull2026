@@ -12,15 +12,14 @@ public class LeaveAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
+
         drive = new Drive(hardwareMap, () -> 0);
+        drive.toggleFieldCentric();
         waitForStart();
 
         drive.control(.3, 0, 0);
 
-        sleep(700);
-
-        drive.control(0,.3,0);
-        sleep(200);
+        sleep(1000);
 
         drive.control(0,0,0);
 

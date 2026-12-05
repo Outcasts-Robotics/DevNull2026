@@ -39,7 +39,7 @@ public class SingleShooterTest extends LinearOpMode {
             } else if (gamepad1.b) {
                 tgtVel = Constants.SixkMotorTPS * Configuration.SHOOTER_TEST_COEFF;
             } else {
-                tgtVel = 20;
+                tgtVel = 0;
             }
 
             testMotor.setVelocity(tgtVel);

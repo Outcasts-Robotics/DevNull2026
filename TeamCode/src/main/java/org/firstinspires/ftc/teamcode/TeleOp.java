@@ -75,7 +75,7 @@ public class TeleOp extends OpMode {
                 intake.stop();
                 transfer.stop();
             }
-        } 
+        }
 
         if (gamepad1.rightTriggerWasPressed()) {
             drive.toggleFieldCentric();
@@ -110,6 +110,16 @@ public class TeleOp extends OpMode {
         telemetry.addData("Shooter State", Trackables.state);
         telemetry.addData("Robot State", Trackables.robotState);
         telemetry.addData("Transfer", transfer.getTgt());
+        telemetry.addLine("Controls");
+
+        telemetry.addLine("Left-Trigger = intake + transfer");
+        telemetry.addLine("Left Bumper = outtake + reverse transfer");
+        telemetry.addLine("Right-Trigger = field centric");
+        telemetry.addLine("Right Bumper = yaw reset");
+        telemetry.addLine("Circle = Shoot ball");
+        telemetry.addLine("Square = increase RPM");
+        telemetry.addLine("Triangle = decrease RPM");
+
 
         telemetry.update();
         panelsTelemetry.update();
