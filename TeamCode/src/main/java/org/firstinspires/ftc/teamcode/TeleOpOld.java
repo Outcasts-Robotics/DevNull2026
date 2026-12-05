@@ -35,7 +35,7 @@ public class TeleOpOld extends OpMode {
 
         follower = Constants.create(hardwareMap);
         trackables = new Trackables(Trackables.Side.BLUE);
-        launcher = new Shooter(hardwareMap, transfer);
+        launcher = new Shooter(hardwareMap, transfer,intake);
         currentRobotState = RobotState.INIT;
         
     }

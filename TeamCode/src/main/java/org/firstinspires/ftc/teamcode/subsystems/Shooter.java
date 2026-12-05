@@ -28,7 +28,8 @@ public class Shooter {
     private static final double RPM_STEP = 5.0;
     private double targetRPM = Configuration.SHOOTER_OPTIMAL_RPM;
 
-    Servo gateServo;
+    public Servo gateServo;
+    Intake intake;
 
     private boolean transferRunning = false;
     private boolean isAtTargetRPM = false;
@@ -38,12 +39,12 @@ public class Shooter {
 //    private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;
 
     private static final double SETTLE_TIME = 0.15;
-    private static final double REV_TIMEOUT = 1.5;
+    private static final double REV_TIMEOUT = 3;
     private static final double TRANSFER_DURATION = 0.5;
-    private static final double HOLD_DURATION = 1.0;
+    private static final double HOLD_DURATION = 3.0;
     private static final double SLOWDOWN_DURATION = 0.4;
 
-    public Shooter(HardwareMap hardwareMap, TransferNewish transfer) {
+    public Shooter(HardwareMap hardwareMap, TransferNewish transfer, Intake intake) {
         this.transfer = transfer;
         shooterMotor = hardwareMap.get(DcMotorEx.class, Constants.shooterName);
         // turretMotor = hardwareMap.tryGet(DcMotorEx.class, Constants.turretName);
@@ -62,7 +63,10 @@ public class Shooter {
 
 
         this.gateServo = hardwareMap.get(Servo.class, "gate");
+        gateServo.setPosition(.2);
         gateServo.setPosition(Configuration.SHOOTER_SERVO_CLOSE_POS);
+
+        this.intake = intake;
 
 //        if (turretMotor != null) {
 //            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -106,6 +110,7 @@ public class Shooter {
                         double transferPower = Math.max(0.45, Math.min(0.85, (targetRPM / Configuration.SHOOTER_OPTIMAL_RPM) * 0.85));
                         gateServo.setPosition(Configuration.SHOOTER_SERVO_OPEN_POS);
                         transfer.requestPower(transferPower);
+                        intake.intake();
                     }
                     transferRunning = true;
                 }
@@ -117,8 +122,10 @@ public class Shooter {
                 if (transferRunning && launcherTimer.seconds() >= TRANSFER_DURATION) {
                     if (transfer != null) {
                         transfer.stop();
+                        intake.stop();
                     }
                     transferRunning = false;
+
                 }
                 if (launcherTimer.seconds() >= HOLD_DURATION) {
                     Trackables.state = Trackables.ShooterState.SLOW_DOWN;

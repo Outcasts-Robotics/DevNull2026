@@ -42,7 +42,7 @@ public class TeleOp extends OpMode {
         transfer = new TransferNewish(hardwareMap);
         intake = new Intake(hardwareMap);
         drive = new Drive(hardwareMap, () -> localizer.pose().heading());
-        launcher = new Shooter(hardwareMap, transfer);
+        launcher = new Shooter(hardwareMap, transfer, intake);
         panelsTelemetry.addLine("Init complete");
 
         panelsTelemetry.addLine("Left-Trigger = intake + transfer");
@@ -52,6 +52,8 @@ public class TeleOp extends OpMode {
         panelsTelemetry.addLine("Circle = Shoot ball");
         panelsTelemetry.addLine("Square = increase RPM");
         panelsTelemetry.addLine("Triangle = decrease RPM");
+
+
 
     }
 

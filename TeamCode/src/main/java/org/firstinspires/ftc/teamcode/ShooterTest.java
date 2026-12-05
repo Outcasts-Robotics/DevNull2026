@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
@@ -11,12 +13,14 @@ public class ShooterTest extends OpMode {
 
     private TransferNewish transfer;
     private Shooter shooter;
+    Intake intake;
     private boolean manualTransferActive = false;
 
     @Override
     public void init() {
+        intake = new Intake(hardwareMap);
         transfer = new TransferNewish(hardwareMap);
-        shooter = new Shooter(hardwareMap, transfer);
+        shooter = new Shooter(hardwareMap, transfer, intake);
         Trackables.state = Trackables.ShooterState.DEFAULT;
 
         telemetry.addLine("Ready: D1 Circle=Shoot  Sq/Tri=RPM  D2 LT/RT=Turret");

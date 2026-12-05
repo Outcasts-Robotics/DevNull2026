@@ -5,43 +5,33 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
 @TeleOp
 public class TransferTest extends OpMode {
-    Transfer transfer;
+    TransferNewish transfer;
     boolean isOn = false;
 
     @Override
     public void init() {
-        transfer = new Transfer(hardwareMap);
+        transfer = new TransferNewish(hardwareMap);
     }
 
     public void loop() {
         transfer.update();
 
-        for (String[] command : transfer.commands) {
-            telemetry.addData("Command", command[0]);
-            telemetry.addData("Parameters", command[1]);
-        }
-        telemetry.update();
-        if (gamepad1.aWasPressed()) {
-            if (isOn) {
-                transfer.toggleOff();
-                isOn = false;
-            } else {
-                transfer.toggleMotor(Configuration.TRANSFER_POWER_DEFAULT);
-                isOn = true;
-            }
+        if (gamepad1.left_trigger_pressed) {
+            transfer.requestPower(0.7);
+        } else if (gamepad1.left_bumper) {
+            transfer.requestPower(-0.7);
+        } else {
+            transfer.stop();
         }
 
-        if (gamepad1.bWasPressed()) {
-            if (isOn) {
-                transfer.toggleOff();
-                isOn = false;
-            } else {
-                transfer.runTime(1.0, Configuration.TRANSFER_POWER_DEFAULT);
-                isOn = true;
-            }
-        }
+
+        telemetry.update();
+
+
+
     }
 }
