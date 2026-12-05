@@ -38,10 +38,10 @@ public class Shooter {
 //    private double currentTurretAngle = 0.0;
 //    private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;
 
-    private static final double SETTLE_TIME = 0.15;
-    private static final double REV_TIMEOUT = 3;
-    private static final double TRANSFER_DURATION = 0.5;
-    private static final double HOLD_DURATION = 3.0;
+    private static final double SETTLE_TIME = 0.1;
+    private static final double REV_TIMEOUT = 1.5;
+    private static final double TRANSFER_DURATION = 1;
+    private static final double HOLD_DURATION = 2.0;
     private static final double SLOWDOWN_DURATION = 0.4;
 
     public Shooter(HardwareMap hardwareMap, TransferNewish transfer, Intake intake) {
