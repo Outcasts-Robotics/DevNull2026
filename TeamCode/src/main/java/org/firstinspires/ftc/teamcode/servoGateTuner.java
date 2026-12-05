@@ -11,7 +11,7 @@ public class  servoGateTuner extends OpMode {
 
     @Override
     public void init() {
-        gate = hardwareMap.get(Servo.class, "gateServo");
+        gate = hardwareMap.get(Servo.class, "gate");
         gate.setDirection(Servo.Direction.REVERSE);
         gate.setPosition(0.2);
     }

@@ -29,4 +29,8 @@ public class TransferNewish {
     public void stop() {
         requestedPower = 0.0;
     }
+
+    public double getTgt(){
+        return requestedPower;
+    }
 }

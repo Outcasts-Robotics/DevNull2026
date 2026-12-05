@@ -96,6 +96,7 @@ public class TeleOp extends OpMode {
             launcher.decreaseRPM();
         }
 
+
         drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         intake.update();
         launcher.update();
@@ -105,6 +106,7 @@ public class TeleOp extends OpMode {
         telemetry.addData("Shooter RPM", launcher.getShooterRPM());
         telemetry.addData("Shooter State", Trackables.state);
         telemetry.addData("Robot State", Trackables.robotState);
+        telemetry.addData("Transfer", transfer.getTgt());
 
         telemetry.update();
         panelsTelemetry.update();
