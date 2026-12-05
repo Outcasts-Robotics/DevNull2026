@@ -19,7 +19,12 @@ public class LeaveAuto extends LinearOpMode {
 
         sleep(700);
 
+        drive.control(0,.3,0);
+        sleep(200);
+
         drive.control(0,0,0);
+
+
 
 
     }

@@ -75,9 +75,7 @@ public class TeleOp extends OpMode {
                 intake.stop();
                 transfer.stop();
             }
-        } else {
-            intake.stop();
-        }
+        } 
 
         if (gamepad1.rightTriggerWasPressed()) {
             drive.toggleFieldCentric();

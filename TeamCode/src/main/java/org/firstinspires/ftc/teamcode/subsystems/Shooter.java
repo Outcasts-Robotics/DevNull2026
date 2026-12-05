@@ -108,7 +108,7 @@ public class Shooter {
                     Trackables.state = Trackables.ShooterState.SHOOT;
                     launcherTimer.reset();
                     intake.intake();
-                    intake.setManualPower(0);
+                    intake.setManualPower(.5);
 
                     intake.update();
                     if (transfer != null) {
@@ -123,7 +123,6 @@ public class Shooter {
             case SHOOT:
                 setShooterRPM(targetRPM);
                 intake.intake();
-                intake.setManualPower(.5);
                 intake.update();
 
                 if (transferRunning && launcherTimer.seconds() >= TRANSFER_DURATION) {
