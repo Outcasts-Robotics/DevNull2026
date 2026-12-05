@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Configuration;
 import org.firstinspires.ftc.teamcode.Trackables;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -26,7 +27,7 @@ public class Shooter {
     private static final double SHOOTER_TICKS_PER_REV = 384.5;
     private static final double RPM_TOLERANCE = 15.0;
     private static final double RPM_STEP = 5.0;
-    private double targetRPM = Configuration.SHOOTER_OPTIMAL_RPM;
+    private double targetRPM =  1 ; // Configuration.SHOOTER_OPTIMAL_RPM;
 
     public Servo gateServo;
     Intake intake;
@@ -106,11 +107,14 @@ public class Shooter {
                 if ((isAtTargetRPM && settleTimer.seconds() >= SETTLE_TIME) || revTimeoutTimer.seconds() >= REV_TIMEOUT) {
                     Trackables.state = Trackables.ShooterState.SHOOT;
                     launcherTimer.reset();
+                    intake.intake();
+                    intake.setManualPower(0);
+
+                    intake.update();
                     if (transfer != null) {
                         double transferPower = Math.max(0.45, Math.min(0.85, (targetRPM / Configuration.SHOOTER_OPTIMAL_RPM) * 0.85));
                         gateServo.setPosition(Configuration.SHOOTER_SERVO_OPEN_POS);
                         transfer.requestPower(transferPower);
-                        intake.intake();
                     }
                     transferRunning = true;
                 }
@@ -118,11 +122,15 @@ public class Shooter {
 
             case SHOOT:
                 setShooterRPM(targetRPM);
+                intake.intake();
+                intake.setManualPower(.5);
+                intake.update();
 
                 if (transferRunning && launcherTimer.seconds() >= TRANSFER_DURATION) {
                     if (transfer != null) {
                         transfer.stop();
                         intake.stop();
+                        intake.setManualPower(0);
                     }
                     transferRunning = false;
 
@@ -132,6 +140,8 @@ public class Shooter {
                     launcherTimer.reset();
                     gateServo.setPosition(Configuration.SHOOTER_SERVO_CLOSE_POS);
                 }
+
+
                 break;
 
             case SLOW_DOWN:

@@ -82,4 +82,8 @@ public class Intake {
         }
         isDirty = false;
     }
+
+    public void setManualPower(double power){
+        intakeMotor.setPower(power);
+    }
 }

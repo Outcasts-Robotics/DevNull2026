@@ -106,6 +106,9 @@ public class TeleOp extends OpMode {
 
         telemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
         telemetry.addData("Shooter RPM", launcher.getShooterRPM());
+
+        panelsTelemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
+        panelsTelemetry.addData("Shooter RPM", launcher.getShooterRPM());
         telemetry.addData("Shooter State", Trackables.state);
         telemetry.addData("Robot State", Trackables.robotState);
         telemetry.addData("Transfer", transfer.getTgt());
