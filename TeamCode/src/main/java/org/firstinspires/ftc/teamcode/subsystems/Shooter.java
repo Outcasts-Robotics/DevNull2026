@@ -132,8 +132,11 @@ public class Shooter {
                 if (launcherTimer.seconds() >= SLOWDOWN_DURATION) {
                     shooterMotor.setPower(0);
                     Trackables.state = Trackables.ShooterState.DEFAULT;
-                    Trackables.robotState = Trackables.RobotTaskState.DEFAULT;
+                    if (Trackables.robotState == Trackables.RobotTaskState.SHOOT)
+                       Trackables.robotState = Trackables.RobotTaskState.DEFAULT;
                 }
+                if (transfer != null)
+                    transfer.stop();
                 break;
         }
     }
@@ -161,8 +164,9 @@ public class Shooter {
     }
 
     public void triggerLaunchSequence() {
-        if (Trackables.state == Trackables.ShooterState.DEFAULT) {
+        if (Trackables.state == Trackables.ShooterState.DEFAULT && Trackables.robotState == Trackables.RobotTaskState.DEFAULT) {
             Trackables.state = Trackables.ShooterState.REV_UP;
+            Trackables.robotState = Trackables.RobotTaskState.SHOOT;
             revTimeoutTimer.reset();
             settleTimer.reset();
             isAtTargetRPM = false;
@@ -171,7 +175,9 @@ public class Shooter {
 
     public void stopLaunchSequence() {
         Trackables.state = Trackables.ShooterState.DEFAULT;
-        Trackables.robotState = Trackables.RobotTaskState.DEFAULT;
+        if (Trackables.robotState == Trackables.RobotTaskState.SHOOT) {
+            Trackables.robotState = Trackables.RobotTaskState.DEFAULT;
+        }
         transferRunning = false;
         isAtTargetRPM = false;
         shooterMotor.setPower(0);

@@ -12,8 +12,8 @@ public class Configuration {
     public static double SHOOTER_TEST_COEFF = .6;
     public static double SHOOTER_OPTIMAL_RPM = 315.0;
 
-    public static double SHOOTER_SERVO_OPEN_POS = .5;
-    public static double SHOOTER_SERVO_CLOSE_POS = 0;
+    public static double SHOOTER_SERVO_OPEN_POS = 0.55;
+    public static double SHOOTER_SERVO_CLOSE_POS = 0.85;
 
     // Transfer
 

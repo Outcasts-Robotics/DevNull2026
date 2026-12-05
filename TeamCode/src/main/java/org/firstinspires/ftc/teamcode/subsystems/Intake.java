@@ -43,9 +43,11 @@ public class Intake {
     }
 
     public void increasePower() {
-        if (targetPower > 0) {
+        if (targetPower > 0)
+        {
             targetPower = Math.min(targetPower + Configuration.INTAKE_POWER_INCREMENT, Configuration.INTAKE_MAX_POWER);
-        } else if (targetPower < 0) {
+        } else if (targetPower < 0)
+        {
             targetPower = Math.max(targetPower - Configuration.INTAKE_POWER_INCREMENT, -Configuration.INTAKE_MAX_POWER);
         }
         isDirty = true;

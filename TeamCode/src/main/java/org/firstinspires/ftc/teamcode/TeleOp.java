@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.provider.Settings;
+
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
@@ -15,6 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
+import org.firstinspires.ftc.teamcode.Trackables.ShooterState;
 import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "Actual TeleOp", name = "OpMode")
@@ -29,6 +32,9 @@ public class TeleOp extends OpMode {
 
     @Override
     public void init() {
+        Trackables.state = ShooterState.DEFAULT;
+        Trackables.robotState = RobotTaskState.DEFAULT;
+
         localizer = new PinpointLocalizer(hardwareMap, Constants.localizerConfig);
         localizer.reset();
         localizer.setHeading(Configuration.TELEOP_STARTING_HEADING_RADIANS);
@@ -39,32 +45,37 @@ public class TeleOp extends OpMode {
         launcher = new Shooter(hardwareMap, transfer);
         panelsTelemetry.addLine("Init complete");
 
+        panelsTelemetry.addLine("Left-Trigger = intake + transfer");
+        panelsTelemetry.addLine("Left Bumper = outtake + reverse transfer");
+        panelsTelemetry.addLine("Right-Trigger = field centric");
+        panelsTelemetry.addLine("Right Bumper = yaw reset");
+        panelsTelemetry.addLine("Circle = Shoot ball");
+        panelsTelemetry.addLine("Square = increase RPM");
+        panelsTelemetry.addLine("Triangle = decrease RPM");
 
     }
 
     @Override
     public void loop() {
-
         localizer.update();
 
-        if (gamepad1.left_trigger_pressed) {
-            intake.intake();
-        } else if (gamepad1.left_bumper) {
-            intake.outtake();
+        boolean isRobotIdle = (Trackables.state == ShooterState.DEFAULT
+                && Trackables.robotState == RobotTaskState.DEFAULT);
+
+        if (isRobotIdle) {
+            if (gamepad1.left_trigger_pressed) {
+                intake.intake();
+                transfer.requestPower(0.7);
+            } else if (gamepad1.left_bumper) {
+                intake.outtake();
+                transfer.requestPower(-0.7);
+            } else {
+                intake.stop();
+                transfer.stop();
+            }
         } else {
             intake.stop();
         }
-
-        if (Trackables.state == Trackables.ShooterState.DEFAULT) {
-            if (gamepad1.left_trigger_pressed) {
-                transfer.requestPower(0.7);
-            } else if (gamepad1.left_bumper) {
-                transfer.requestPower(-0.7);
-            } else {
-                transfer.stop();
-            }
-        }
-
 
         if (gamepad1.rightTriggerWasPressed()) {
             drive.toggleFieldCentric();
@@ -73,10 +84,9 @@ public class TeleOp extends OpMode {
             localizer.reset();
         }
 
-        if (gamepad1.circleWasPressed() && Trackables.robotState == RobotTaskState.DEFAULT) {
+        if (gamepad1.circleWasPressed() && isRobotIdle) {
             launcher.triggerLaunchSequence();
         }
-
 
         if (gamepad1.squareWasPressed()) {
             launcher.increaseRPM();
@@ -85,7 +95,6 @@ public class TeleOp extends OpMode {
         if (gamepad1.triangleWasPressed()) {
             launcher.decreaseRPM();
         }
-
 
         drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         intake.update();
@@ -100,6 +109,20 @@ public class TeleOp extends OpMode {
         telemetry.update();
         panelsTelemetry.update();
         telemetry.clear();
+    }
 
+    @Override
+    public void stop() {
+        if (launcher != null) {
+            launcher.stopLaunchSequence();
+        }
+        if (transfer != null) {
+            transfer.stop();
+            transfer.update();
+        }
+        if (intake != null) {
+            intake.stop();
+            intake.update();
+        }
     }
 }
