@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
-import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
 import org.firstinspires.ftc.teamcode.Trackables.ShooterState;
 import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
