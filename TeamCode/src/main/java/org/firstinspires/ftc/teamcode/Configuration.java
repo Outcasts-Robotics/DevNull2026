@@ -5,9 +5,9 @@ import com.bylazar.configurables.annotations.Configurable;
 // Class for Panels configurables
 @Configurable
 public class Configuration {
-    public static double SHOOTER_KP = 18;
-    public static double SHOOTER_KI = 1.5;
-    public static double SHOOTER_KD = .8;
+    public static double SHOOTER_KP = 22;
+    public static double SHOOTER_KI = 1.6;
+    public static double SHOOTER_KD = .7;
     public static double SHOOTER_KF = .5;
     public static double SHOOTER_TEST_COEFF = .6;
     public static double SHOOTER_OPTIMAL_RPM =  240;
@@ -26,7 +26,7 @@ public class Configuration {
 
     // General TeleOp
 
-    public static double TELEOP_STARTING_HEADING_RADIANS = Math.PI/2;
+    public static double TELEOP_STARTING_HEADING_RADIANS = 0;
 
 
 
