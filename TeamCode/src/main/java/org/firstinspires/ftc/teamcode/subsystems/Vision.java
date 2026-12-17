@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import android.util.Size;
 
 import com.bylazar.telemetry.TelemetryManager;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -16,6 +17,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+import org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 import java.util.ArrayList;
@@ -176,6 +178,17 @@ public class Vision {
 
     private GainControl getGainControl() {
         return visionPortal.getCameraControl(GainControl.class);
+    }
+
+    public static Pose convertFTCtoPedro(AprilTagPoseFtc ftcPose2d){
+        double x = ftcPose2d.x;
+        double y = ftcPose2d.y;
+        double heading = Math.toRadians(ftcPose2d.yaw);
+        return new Pose(
+                y + 72,
+                72 - x,
+                heading - Math.PI / 2
+        );
     }
 
 }
