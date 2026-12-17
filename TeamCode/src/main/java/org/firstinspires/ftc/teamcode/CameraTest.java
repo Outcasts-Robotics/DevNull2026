@@ -4,6 +4,7 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.sun.tools.javac.code.TypeAnnotationPosition;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
@@ -41,7 +42,12 @@ public class CameraTest extends OpMode {
             AprilTagDetection tag = vision.getDetections(0).get(0);
             panelsTelemetry.addData("aprilTags", tag);
             telemetry.addData("Pose", tag.rawPose.x + ", " + tag.rawPose.y + ", " + tag.rawPose.z);
-            telemetry.addData("Pose", tag.rawPose.x + ", " + tag.rawPose.y + ", " + tag.rawPose.z);
+            panelsTelemetry.addData("Pose", tag.rawPose.x + ", " + tag.rawPose.y + ", " + tag.rawPose.z);
+
+            panelsTelemetry.addData("Pedro Pose", Vision.convertFTCtoPedro(tag.ftcPose));
+            telemetry.addData("Pedro Pose", Vision.convertFTCtoPedro(tag.ftcPose));
+            panelsTelemetry.addData("Pose", tag.ftcPose.x + ", " + tag.ftcPose.y + ", " + tag.ftcPose.z);
+
 
         } catch (Exception e){
             ;

@@ -1,42 +1,142 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.provider.Settings;
+
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.ManualDrive;
-
+import com.pedropathing.math.Pose;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.robot.RobotState;
+
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Drive;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
+import org.firstinspires.ftc.teamcode.Trackables.ShooterState;
+import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
-
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "TeleOp", name= "OpMode")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "Actual TeleOp", name = "Actual Teleop")
 public class TeleOp extends OpMode {
-    Follower follower;
     Shooter launcher;
     TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+    TransferNewish transfer;
+    Intake intake;
+    Drive drive;
+
+    PinpointLocalizer localizer;
 
     @Override
     public void init() {
-        follower = Constants.create(hardwareMap);
+        Trackables.state = ShooterState.DEFAULT;
+        Trackables.robotState = RobotTaskState.DEFAULT;
+
+        localizer = new PinpointLocalizer(hardwareMap, Constants.localizerConfig);
+        localizer.reset();
+        localizer.setHeading(Configuration.TELEOP_STARTING_HEADING_RADIANS);
+
+        transfer = new TransferNewish(hardwareMap);
+        intake = new Intake(hardwareMap);
+        drive = new Drive(hardwareMap, () -> localizer.pose().heading());
+        launcher = new Shooter(hardwareMap, transfer, intake);
+        panelsTelemetry.addLine("Init complete");
+
+        panelsTelemetry.addLine("Left-Trigger = intake + transfer");
+        panelsTelemetry.addLine("Left Bumper = outtake + reverse transfer");
+        panelsTelemetry.addLine("Right-Trigger = field centric");
+        panelsTelemetry.addLine("Right Bumper = yaw reset");
+        panelsTelemetry.addLine("Circle = Shoot ball");
+        panelsTelemetry.addLine("Square = increase RPM");
+        panelsTelemetry.addLine("Triangle = decrease RPM");
+
+
 
     }
 
     @Override
     public void loop() {
-        follower.update();
+        localizer.update();
 
-        DrivePowers powers = ManualDrive.fieldCentric(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, follower.pose().heading());
-        follower.manual(powers);
-//        launcher = new Shooter();
+        boolean isRobotIdle = (Trackables.state == ShooterState.DEFAULT
+                && Trackables.robotState == RobotTaskState.DEFAULT);
 
-//        if (gamepad1.a) {
-//            launcher.
-//        } else {
-//            launcher.stop();
-//        }
+        if (isRobotIdle) {
+            if (gamepad1.left_trigger_pressed) {
+                intake.intake();
+                transfer.requestPower(0.7);
+            } else if (gamepad1.left_bumper) {
+                intake.outtake();
+                transfer.requestPower(-0.7);
+            } else {
+                intake.stop();
+                transfer.stop();
+            }
+        }
+
+        if (gamepad1.rightTriggerWasPressed()) {
+            drive.toggleFieldCentric();
+        }
+        if (gamepad1.rightBumperWasPressed()) {
+            localizer.reset();
+        }
+
+        if (gamepad1.circleWasPressed() && isRobotIdle) {
+            launcher.triggerLaunchSequence();
+        }
+
+        if (gamepad1.squareWasPressed()) {
+            launcher.increaseRPM();
+        }
+
+        if (gamepad1.triangleWasPressed()) {
+            launcher.decreaseRPM();
+        }
+
+
+        drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        intake.update();
+        launcher.update();
+        transfer.update();
+
+        telemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
+        telemetry.addData("Shooter RPM", launcher.getShooterRPM());
+
+        panelsTelemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
+        panelsTelemetry.addData("Shooter RPM", launcher.getShooterRPM());
+        telemetry.addData("Shooter State", Trackables.state);
+        telemetry.addData("Robot State", Trackables.robotState);
+        telemetry.addData("Transfer", transfer.getTgt());
+        telemetry.addLine("Controls");
+
+        telemetry.addLine("Left-Trigger = intake + transfer");
+        telemetry.addLine("Left Bumper = outtake + reverse transfer");
+        telemetry.addLine("Right-Trigger = field centric");
+        telemetry.addLine("Right Bumper = yaw reset");
+        telemetry.addLine("Circle = Shoot ball");
+        telemetry.addLine("Square = increase RPM");
+        telemetry.addLine("Triangle = decrease RPM");
+
+
+        telemetry.update();
+        panelsTelemetry.update();
+        telemetry.clear();
     }
 
-
+    @Override
+    public void stop() {
+        if (launcher != null) {
+            launcher.stopLaunchSequence();
+        }
+        if (transfer != null) {
+            transfer.stop();
+            transfer.update();
+        }
+        if (intake != null) {
+            intake.stop();
+            intake.update();
+        }
+    }
 }
