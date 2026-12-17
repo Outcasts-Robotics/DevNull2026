@@ -11,9 +11,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
 
 @Autonomous
 public class RedSidePreloadParkAuto  extends LinearOpMode {
@@ -101,7 +103,10 @@ public class RedSidePreloadParkAuto  extends LinearOpMode {
         backLeft.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         backRight.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        Shooter shooter = new Shooter(hardwareMap);
+        TransferNewish transfer = new TransferNewish(hardwareMap);
+        Intake intake = new Intake(hardwareMap);
+
+        Shooter shooter = new Shooter(hardwareMap, transfer, intake);
         Follower follower = Constants.create(hardwareMap);
         follower.setPose(new Pose(60, 8, 90 * Math.PI/ (180)));
         waitForStart();

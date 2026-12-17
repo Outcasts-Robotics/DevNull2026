@@ -26,7 +26,7 @@ public class Shooter {
 
     private static final double SHOOTER_TICKS_PER_REV = 384.5;
     private static final double RPM_TOLERANCE = 15.0;
-    private static final double RPM_STEP = 20.0;
+    private static final double RPM_STEP = 5;
     private double targetRPM =  Configuration.SHOOTER_OPTIMAL_RPM ; // Configuration.SHOOTER_OPTIMAL_RPM;
 
     public Servo gateServo;
