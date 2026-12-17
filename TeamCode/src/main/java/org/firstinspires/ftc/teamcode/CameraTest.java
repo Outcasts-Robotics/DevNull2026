@@ -41,13 +41,8 @@ public class CameraTest extends OpMode {
         try {
             AprilTagDetection tag = vision.getDetections(0).get(0);
             panelsTelemetry.addData("aprilTags", tag);
-            telemetry.addData("Pose", tag.rawPose.x + ", " + tag.rawPose.y + ", " + tag.rawPose.z);
-            panelsTelemetry.addData("Pose", tag.rawPose.x + ", " + tag.rawPose.y + ", " + tag.rawPose.z);
-
-            panelsTelemetry.addData("Pedro Pose", Vision.convertFTCtoPedro(tag.ftcPose));
-            telemetry.addData("Pedro Pose", Vision.convertFTCtoPedro(tag.ftcPose));
-            panelsTelemetry.addData("Pose", tag.ftcPose.x + ", " + tag.ftcPose.y + ", " + tag.ftcPose.z);
-
+            telemetry.addData("Pose", tag.robotPose.getPosition().x + ", " + tag.robotPose.getPosition().y + ", " + tag.robotPose.getOrientation().getYaw());
+            telemetry.addData("Pose", tag.robotPose.getPosition().x + ", " + tag.robotPose.getPosition().y + ", " + tag.robotPose.getOrientation().getYaw());
 
         } catch (Exception e){
             ;
