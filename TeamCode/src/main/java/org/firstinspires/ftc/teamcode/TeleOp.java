@@ -54,6 +54,16 @@ public class TeleOp extends OpMode {
 
 
 
+
+    }
+
+    @Override
+    public void init_loop() {
+        panelsTelemetry.addLine("During init, use Cross to change side");
+        panelsTelemetry.addData("Side" , Trackables.side.name());
+        if(gamepad1.circleWasPressed()){
+            Trackables.changeSide();
+        }
     }
 
     @Override

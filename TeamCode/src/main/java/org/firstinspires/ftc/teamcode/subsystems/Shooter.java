@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -17,7 +18,7 @@ import java.util.ArrayList;
 
 public class Shooter {
     private final DcMotorEx shooterMotor;
-    // private final DcMotorEx turretMotor;
+    private final DcMotorEx turretMotor;
     private final TransferNewish transfer;
 
     private final ElapsedTime launcherTimer = new ElapsedTime();
@@ -34,10 +35,11 @@ public class Shooter {
 
     private boolean transferRunning = false;
     private boolean isAtTargetRPM = false;
-//    private boolean autoAimEnabled = false;
-//
-//    private double currentTurretAngle = 0.0;
-//    private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;
+    private boolean autoAimEnabled = false;
+
+    private double currentTurretAngle = 0.0;
+
+    private static final double MANUAL_TURRET_DEG_PER_LOOP = 1.5;
 
     private static final double SETTLE_TIME = 0.1;
     private static final double REV_TIMEOUT = 1.5;
@@ -48,7 +50,7 @@ public class Shooter {
     public Shooter(HardwareMap hardwareMap, TransferNewish transfer, Intake intake) {
         this.transfer = transfer;
         shooterMotor = hardwareMap.get(DcMotorEx.class, Constants.shooterName);
-        // turretMotor = hardwareMap.tryGet(DcMotorEx.class, Constants.turretName);
+        turretMotor = hardwareMap.tryGet(DcMotorEx.class, Constants.turretName);
 
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -69,13 +71,12 @@ public class Shooter {
 
         this.intake = intake;
 
-//        if (turretMotor != null) {
-//            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-//            turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-//            turretMotor.setTargetPosition(0);
-//            turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-//            turretMotor.setPower(0.5);
-//        }
+        if (turretMotor != null) {
+            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            turretMotor.setTargetPosition(0);
+            turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            turretMotor.setPower(0.5);
+        }
     }
 
     public void update() {
@@ -207,40 +208,38 @@ public class Shooter {
         return Trackables.state;
     }
 
-//    public void toggleAutoAim() {
-//        autoAimEnabled = !autoAimEnabled;
-//    }
-//
-//    public boolean isAutoAimEnabled() {
-//        return autoAimEnabled;
-//    }
-//
-//    public void setTurretAngle(double angle) {
-//        if (turretMotor != null) {
-//            double minTurretAngle = -140.0;
-//            double maxTurretAngle = 140.0; // change based on what turret was built too!!!
-//            currentTurretAngle = Math.max(minTurretAngle, Math.min(maxTurretAngle, angle));
-//            turretMotor.setTargetPosition((int) (currentTurretAngle * (Constants.TURRET_TICKS_PER_REV / 360.0)));
-//        }
-//    }
+    public void toggleAutoAim() {
+        autoAimEnabled = !autoAimEnabled;
+    }
 
-//    public void manualTurret(double leftTrigger, double rightTrigger) {
-//        double delta = rightTrigger - leftTrigger;
-//        if (Math.abs(delta) > 0.05) {
-//            autoAimEnabled = false;
-//            // setTurretAngle(currentTurretAngle + (delta * MANUAL_TURRET_DEG_PER_LOOP));
-//        }
-//    }
+    public boolean isAutoAimEnabled() {
+        return autoAimEnabled;
+    }
 
-//    public void trackTag(Vision vision, double yawSpeed) {
-//        if (turretMotor == null || !autoAimEnabled) return;
-//        ArrayList<AprilTagDetection> detections = vision.getDetections(yawSpeed);
-//        if (!detections.isEmpty()) {
-//            AprilTagDetection detection = detections.get(0);
-//            if (detection != null && detection.ftcPose != null) {
-//                setTurretAngle(detection.ftcPose.yaw);
-//                // setTurretAngle(currentTurretAngle + detection.ftcPose.yaw); this is solely for if camera is being used & is on the turret itself
-//            }
-//        }
-//    }
+    public void setTurretAngle(double angle) {
+        if (turretMotor != null) {
+            double minTurretAngle = -140.0;
+            double maxTurretAngle = 140.0; // change based on what turret was built too!!!
+            currentTurretAngle = Math.max(minTurretAngle, Math.min(maxTurretAngle, angle));
+            turretMotor.setTargetPosition((int) (currentTurretAngle * (Constants.TURRET_TICKS_PER_REV / 360.0)));
+        }
+    }
+
+
+    public void autoAim(Pose currentPose) {
+        if (turretMotor == null || !autoAimEnabled) return;
+        Pose target = new Pose(0,0);
+        switch(Trackables.side){
+            case RED:
+                target = Constants.redGoalsPoses[currentPose.x() < 72 ? 0 : 1 ];
+                break;
+            case BLUE:
+                target = Constants.blueGoalsPoses[currentPose.x() > 72 ? 0 : 1];
+
+        }
+        double turretNewAngle = Math.atan2(target.y()- currentPose.y() , target.x() - currentPose.x());
+        turretNewAngle = turretNewAngle * Math.PI /180;
+
+        setTurretAngle(turretNewAngle);
+    }
 }

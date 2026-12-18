@@ -32,5 +32,8 @@ public class Trackables {
     public Trackables(Side startingSide){
         Trackables.side = startingSide;
     }
+    public static void changeSide(){
+        side = side == Side.RED ? Side.BLUE : Side.RED;
+    }
 }
 
