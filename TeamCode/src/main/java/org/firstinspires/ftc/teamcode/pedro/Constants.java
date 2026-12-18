@@ -6,6 +6,7 @@ import com.pedropathing.algorithm.ForesightConfig;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Matrix;
+import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
@@ -92,4 +93,7 @@ public class Constants {
 
     public static final double SixkMotorTPS = 2800; // maximum ticks per second
     // do rpm based on this (435 RPM)
+
+    public static final Pose[] redGoalsPoses = {new Pose(55,53), new Pose(55,85) };
+    public static final Pose[] blueGoalsPoses = {new Pose(85,53), new Pose(85,85) };
 }
