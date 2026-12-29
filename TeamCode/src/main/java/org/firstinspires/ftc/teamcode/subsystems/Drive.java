@@ -3,6 +3,9 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.bylazar.telemetry.TelemetryManager;
+import com.bylazar.telemetry.PanelsTelemetry;
+
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
@@ -13,6 +16,7 @@ public class Drive {
     DcMotor frontRight;
     DcMotor backLeft;
     DcMotor backRight;
+    TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     private final DoubleSupplier yawInRadProvider;
     private boolean fieldCentric = true;
 
@@ -49,6 +53,10 @@ public class Drive {
         frontRight.setPower((forward - strafe - rotate) / denominator);
         backLeft.setPower((forward - strafe + rotate) / denominator);
         backRight.setPower((forward + strafe - rotate) / denominator);
+        panelsTelemetry.addLine("Front left power " + ((forward + strafe + rotate) / denominator));
+        panelsTelemetry.addLine("Front right power " + ((forward - strafe - rotate) / denominator));
+        panelsTelemetry.addLine("Back left power " + ((forward - strafe + rotate) / denominator));
+        panelsTelemetry.addLine("Back right power " + ((forward + strafe - rotate) / denominator));
     }
 
     public void toggleFieldCentric() {

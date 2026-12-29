@@ -106,6 +106,7 @@ public class TeleOp extends OpMode {
 
         panelsTelemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
         panelsTelemetry.addData("Shooter RPM", launcher.getShooterRPM());
+
         telemetry.addData("Shooter State", Trackables.state);
         telemetry.addData("Robot State", Trackables.robotState);
         telemetry.addData("Transfer", transfer.getTgt());
@@ -118,6 +119,10 @@ public class TeleOp extends OpMode {
         telemetry.addLine("Circle = Shoot ball");
         telemetry.addLine("Square = increase RPM");
         telemetry.addLine("Triangle = decrease RPM");
+        telemetry.addData("Gamepad left y stick value", -gamepad1.left_stick_y);
+        telemetry.addData("Gamepad left x stick value", gamepad1.left_stick_x);
+        telemetry.addData("Gamepad right x stick value", gamepad1.right_stick_x);
+        telemetry.addData("field centric status", drive.isFieldCentric());
 
 
         telemetry.update();
