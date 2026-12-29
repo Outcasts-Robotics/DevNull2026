@@ -78,7 +78,7 @@ public class Constants {
         return new Follower(localizer, drivetrain, foresight);
     }
 
-    public static int TURRET_TICKS_PER_REV = 145;
+    public static double TURRET_TICKS_PER_REV = 384.5;
 
     //
     // Focals (pixels) - Fx: 906.25 Fy: 906.25

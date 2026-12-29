@@ -38,6 +38,7 @@ public class TurretTesting extends OpMode {
         }
 
         ptem.addData("tickd", shooter.getCurrentTick());
+        ptem.addData("angle", shooter.getCurrentTurretAngle());
         shooter.update();
         ptem.update();
 

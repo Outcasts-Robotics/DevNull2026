@@ -220,7 +220,7 @@ public class Shooter {
             double minTurretAngle = -140.0;
             double maxTurretAngle = 140.0; // change based on what turret was built too!!!
             currentTurretAngle = Math.max(minTurretAngle, Math.min(maxTurretAngle, angle));
-            turretMotor.setTargetPosition((int) (currentTurretAngle * (Constants.TURRET_TICKS_PER_REV / 360.0)));
+            turretMotor.setTargetPosition((int) (currentTurretAngle * (Constants.TURRET_TICKS_PER_REV / 360.0)) * 80 / 22);
         }
     }
 
