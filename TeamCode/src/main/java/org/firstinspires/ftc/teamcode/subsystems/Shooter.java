@@ -75,7 +75,6 @@ public class Shooter {
             turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             turretMotor.setTargetPosition(0);
             turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            turretMotor.setPower(0.5);
         }
     }
 
@@ -247,9 +246,13 @@ public class Shooter {
         return currentTurretAngle;
     }
 
+    public int getCurrentTick(){
+        return turretMotor.getCurrentPosition();
+    }
+
     public void setAngleZero(){
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        currentTurretAngle = 0;
+        currentTurretAngle = 1;
     }
 }
