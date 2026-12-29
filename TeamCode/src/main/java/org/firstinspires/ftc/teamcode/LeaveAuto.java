@@ -17,7 +17,7 @@ public class LeaveAuto extends LinearOpMode {
         drive.toggleFieldCentric();
         waitForStart();
 
-        drive.control(.05, 0, 0);
+        drive.control(.3, 0, 0);
 
         sleep(1000);
 

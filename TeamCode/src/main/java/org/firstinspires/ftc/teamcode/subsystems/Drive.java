@@ -53,10 +53,10 @@ public class Drive {
         frontRight.setPower((forward - strafe - rotate) / denominator);
         backLeft.setPower((forward - strafe + rotate) / denominator);
         backRight.setPower((forward + strafe - rotate) / denominator);
-        panelsTelemetry.addLine("Front left power " + ((forward + strafe + rotate) / denominator));
-        panelsTelemetry.addLine("Front right power " + ((forward - strafe - rotate) / denominator));
-        panelsTelemetry.addLine("Back left power " + ((forward - strafe + rotate) / denominator));
-        panelsTelemetry.addLine("Back right power " + ((forward + strafe - rotate) / denominator));
+//        panelsTelemetry.addLine("Front left power " + ((forward + strafe + rotate) / denominator));
+//        panelsTelemetry.addLine("Front right power " + ((forward - strafe - rotate) / denominator));
+//        panelsTelemetry.addLine("Back left power " + ((forward - strafe + rotate) / denominator));
+//        panelsTelemetry.addLine("Back right power " + ((forward + strafe - rotate) / denominator));
     }
 
     public void toggleFieldCentric() {
