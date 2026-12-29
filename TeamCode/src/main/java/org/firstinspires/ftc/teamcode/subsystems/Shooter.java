@@ -242,4 +242,14 @@ public class Shooter {
 
         setTurretAngle(turretNewAngle);
     }
+
+    public double getCurrentTurretAngle(){
+        return currentTurretAngle;
+    }
+
+    public void setAngleZero(){
+        turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        currentTurretAngle = 0;
+    }
 }
