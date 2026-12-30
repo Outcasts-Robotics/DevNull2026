@@ -32,9 +32,9 @@ public class TurretTesting extends OpMode {
     public void loop() {
 
         if(gamepad1.leftBumperWasPressed()){
-            shooter.setTurretAngle(Math.min(shooter.getCurrentTurretAngle() + 15, 90));
+            shooter.setTurretAngle(Math.min(shooter.getCurrentTurretAngle() + 5, 90));
         }else if(gamepad1.rightBumperWasPressed()){
-            shooter.setTurretAngle(Math.max(shooter.getCurrentTurretAngle() - 15,-90));
+            shooter.setTurretAngle(Math.max(shooter.getCurrentTurretAngle() - 5,-90));
         }
 
         ptem.addData("tickd", shooter.getCurrentTick());
