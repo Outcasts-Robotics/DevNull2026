@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -54,6 +55,7 @@ public class Shooter {
 
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         shooterMotor.setPIDFCoefficients(
                 DcMotor.RunMode.RUN_USING_ENCODER,
                 new PIDFCoefficients(
@@ -112,7 +114,7 @@ public class Shooter {
 
                     intake.update();
                     if (transfer != null) {
-                        double transferPower = Math.max(0.45, Math.min(0.85, (targetRPM / Configuration.SHOOTER_OPTIMAL_RPM) * 0.85));
+                        double transferPower = Math.max(0.3, Math.min(0.85, (targetRPM / Configuration.SHOOTER_OPTIMAL_RPM) * 0.85));
                         gateServo.setPosition(Configuration.SHOOTER_SERVO_OPEN_POS);
                         transfer.requestPower(transferPower);
                     }

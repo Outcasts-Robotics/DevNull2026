@@ -5,12 +5,12 @@ import com.bylazar.configurables.annotations.Configurable;
 // Class for Panels configurables
 @Configurable
 public class Configuration {
-    public static double SHOOTER_KP = 22;
-    public static double SHOOTER_KI = 1.6;
-    public static double SHOOTER_KD = .7;
+    public static double SHOOTER_KP = 23;
+    public static double SHOOTER_KI = 1.2;
+    public static double SHOOTER_KD = 0;
     public static double SHOOTER_KF = .5;
     public static double SHOOTER_TEST_COEFF = .6;
-    public static double SHOOTER_OPTIMAL_RPM =  240;
+    public static double SHOOTER_OPTIMAL_RPM =  260;
 
     public static double SHOOTER_SERVO_OPEN_POS = .35;
     public static double SHOOTER_SERVO_CLOSE_POS = 0.15;
