@@ -2,6 +2,13 @@ package org.firstinspires.ftc.teamcode;
 
 import android.provider.Settings;
 
+import com.bylazar.field.Canvas;
+import com.bylazar.field.Circle;
+import com.bylazar.field.FieldManager;
+import com.bylazar.field.FieldPresetParams;
+import com.bylazar.field.Line;
+import com.bylazar.field.PanelsField;
+import com.bylazar.field.Style;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
@@ -18,6 +25,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
 import org.firstinspires.ftc.teamcode.Trackables.ShooterState;
 import org.firstinspires.ftc.teamcode.subsystems.TransferNewish;
+import org.opencv.core.Point;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(group = "Actual TeleOp", name = "Actual Teleop")
 public class TeleOp extends OpMode {
@@ -28,6 +36,8 @@ public class TeleOp extends OpMode {
     Drive drive;
 
     PinpointLocalizer localizer;
+
+    FieldManager field = PanelsField.INSTANCE.getField();
 
     @Override
     public void init() {
@@ -42,7 +52,10 @@ public class TeleOp extends OpMode {
         intake = new Intake(hardwareMap);
         drive = new Drive(hardwareMap, () -> localizer.pose().heading());
         launcher = new Shooter(hardwareMap, transfer, intake);
+
+
         panelsTelemetry.addLine("Init complete");
+        field.setOffsets(PanelsField.INSTANCE.getPresets().getPEDRO_PATHING());
 
         panelsTelemetry.addLine("Left-Trigger = intake + transfer");
         panelsTelemetry.addLine("Left Bumper = outtake + reverse transfer");
@@ -51,6 +64,7 @@ public class TeleOp extends OpMode {
         panelsTelemetry.addLine("Circle = Shoot ball");
         panelsTelemetry.addLine("Square = increase RPM");
         panelsTelemetry.addLine("Triangle = decrease RPM");
+        panelsTelemetry.update();
 
 
 
@@ -94,6 +108,7 @@ public class TeleOp extends OpMode {
         if (gamepad1.triangleWasPressed()) {
             launcher.decreaseRPM();
         }
+        localizer.update();
 
 
         drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
@@ -124,10 +139,29 @@ public class TeleOp extends OpMode {
         telemetry.addData("Gamepad right x stick value", gamepad1.right_stick_x);
         telemetry.addData("field centric status", drive.isFieldCentric());
 
+        double x = localizer.pose().x();
+        double y = localizer.pose().y();
+        double heading = localizer.pose().heading();
+        double radius = 9.0; // Half of an 18" robot
+
+        field.setStyle(new Style("#2563eb", "#3b82f6", 0.2));
+        field.moveCursor(x, y);
+        field.circle(radius);
+
+        field.setStyle(new Style("#ffffff", "", 1.0));
+        field.moveCursor(x, y);
+        field.line(
+                x + radius * Math.cos(heading),
+                y + radius * Math.sin(heading)
+        );
+
+        field.update();
+
 
         telemetry.update();
         panelsTelemetry.update();
         telemetry.clear();
+
     }
 
     @Override
