@@ -46,6 +46,14 @@ public class Configuration {
 
     public static final int GREEN_TIME = 2;
 
+    // Flower mech
+
+    public static final double FLOWER_MECH_UP = 0;
+
+    public static final double FLOWER_MECH_NEUTRAL = .73;
+
+    public static final double FLOWER_MECH_LOW = .5;
+
 
 
 
