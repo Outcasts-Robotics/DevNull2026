@@ -45,7 +45,7 @@ public class Shooter {
     private static final double SETTLE_TIME = 0.1;
     private static final double REV_TIMEOUT = 1.5;
     private static final double TRANSFER_DURATION = 1;
-    private static final double HOLD_DURATION = 2.0;
+    private static final double HOLD_DURATION = 2.5;
     private static final double SLOWDOWN_DURATION = 0.4;
 
     public Shooter(HardwareMap hardwareMap, TransferNewish transfer, Intake intake) {
@@ -74,9 +74,11 @@ public class Shooter {
         this.intake = intake;
 
         if (turretMotor != null) {
+
             turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             turretMotor.setTargetPosition(0);
             turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            turretMotor.setPower(.35);
         }
     }
 
@@ -239,7 +241,7 @@ public class Shooter {
 
         }
         double turretNewAngle = Math.atan2(target.y()- currentPose.y() , target.x() - currentPose.x());
-        turretNewAngle = turretNewAngle * Math.PI /180;
+        turretNewAngle = turretNewAngle / Math.PI * 180;
 
         setTurretAngle(turretNewAngle);
     }
@@ -254,7 +256,7 @@ public class Shooter {
 
     public void setAngleZero(){
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         currentTurretAngle = 1;
     }
 }
