@@ -49,8 +49,8 @@ public class TeleOp extends OpMode {
         panelsTelemetry.addLine("Right-Trigger = field centric");
         panelsTelemetry.addLine("Right Bumper = yaw reset");
         panelsTelemetry.addLine("Circle = Shoot ball");
-        panelsTelemetry.addLine("Square = increase RPM");
-        panelsTelemetry.addLine("Triangle = decrease RPM");
+        panelsTelemetry.addLine("Triangle = increase RPM");
+        panelsTelemetry.addLine("Square = decrease RPM");
 
 
 
@@ -97,12 +97,16 @@ public class TeleOp extends OpMode {
             launcher.triggerLaunchSequence();
         }
 
-        if (gamepad1.squareWasPressed()) {
+        if (gamepad1.triangleWasPressed()) {
             launcher.increaseRPM();
         }
 
-        if (gamepad1.triangleWasPressed()) {
+        if (gamepad1.squareWasPressed()) {
             launcher.decreaseRPM();
+        }
+
+        if (gamepad1.crossWasPressed()) {
+            launcher.toggleAutoAim();
         }
 
 
@@ -119,6 +123,7 @@ public class TeleOp extends OpMode {
         telemetry.addData("Shooter State", Trackables.state);
         telemetry.addData("Robot State", Trackables.robotState);
         telemetry.addData("Transfer", transfer.getTgt());
+        telemetry.addData("autoaim", launcher.isAutoAimEnabled());
         telemetry.addLine("Controls");
 
         telemetry.addLine("Left-Trigger = intake + transfer");

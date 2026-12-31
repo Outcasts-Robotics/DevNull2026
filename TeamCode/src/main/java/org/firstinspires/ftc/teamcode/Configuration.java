@@ -5,10 +5,13 @@ import com.bylazar.configurables.annotations.Configurable;
 // Class for Panels configurables
 @Configurable
 public class Configuration {
+
     public static final double DISTANCE_THRESHHOLD = 50 ; //inches
-    public static double SHOOTER_KP = 23;
-    public static double SHOOTER_KI = 1.2;
-    public static double SHOOTER_KD = 0;
+
+    public static double SHOOTER_KP = 25;
+    public static double SHOOTER_KI = 1.4;
+    public static double SHOOTER_KD = .3;
+
     public static double SHOOTER_KF = .5;
     public static double SHOOTER_TEST_COEFF = .6;
     public static double SHOOTER_OPTIMAL_RPM =  260;
@@ -28,6 +31,19 @@ public class Configuration {
     // General TeleOp
 
     public static double TELEOP_STARTING_HEADING_RADIANS = 0;
+
+
+    //Lights
+
+    public static final double PURPLE_LED_POS = .3;
+    public static final double BLUE_LED_POS = .4;
+
+    public static final double RED_LED_POS = .73;
+
+    public static final double GREEN_LED_POS = .5;
+
+    public static final int GREEN_TIME = 2;
+
 
 
 
