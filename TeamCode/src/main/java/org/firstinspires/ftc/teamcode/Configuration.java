@@ -28,6 +28,8 @@ public class Configuration {
 
     public static double TELEOP_STARTING_HEADING_RADIANS = 0;
 
+    // Offsets: Away from driver 0; Toward: add pi, Pointing right of driver: -pi/2, to left of driver + pi/2
+
 
     //Lights
 
