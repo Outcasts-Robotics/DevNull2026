@@ -5,9 +5,13 @@ import com.bylazar.configurables.annotations.Configurable;
 // Class for Panels configurables
 @Configurable
 public class Configuration {
+
+    public static final double DISTANCE_THRESHHOLD = 50 ; //inches
+
     public static double SHOOTER_KP = 25;
     public static double SHOOTER_KI = 1.4;
     public static double SHOOTER_KD = .3;
+
     public static double SHOOTER_KF = .5;
     public static double SHOOTER_TEST_COEFF = .6;
     public static double SHOOTER_OPTIMAL_RPM =  260;
