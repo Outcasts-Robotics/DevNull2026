@@ -14,6 +14,7 @@ import com.qualcomm.robotcore.robot.RobotState;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.QoL;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Trackables.RobotTaskState;
 import org.firstinspires.ftc.teamcode.Trackables.ShooterState;
@@ -26,6 +27,7 @@ public class TeleOp extends OpMode {
     TransferNewish transfer;
     Intake intake;
     Drive drive;
+    QoL qoL;
 
     PinpointLocalizer localizer;
 
@@ -42,6 +44,7 @@ public class TeleOp extends OpMode {
         intake = new Intake(hardwareMap);
         drive = new Drive(hardwareMap, () -> localizer.pose().heading());
         launcher = new Shooter(hardwareMap, transfer, intake);
+        qoL = new QoL(hardwareMap, gamepad1, localizer);
         panelsTelemetry.addLine("Init complete");
 
         panelsTelemetry.addLine("Left-Trigger = intake + transfer");
@@ -97,11 +100,11 @@ public class TeleOp extends OpMode {
             launcher.triggerLaunchSequence();
         }
 
-        if (gamepad1.triangleWasPressed()) {
+        if (gamepad1.triangle) {
             launcher.increaseRPM();
         }
 
-        if (gamepad1.squareWasPressed()) {
+        if (gamepad1.square) {
             launcher.decreaseRPM();
         }
 
@@ -110,10 +113,12 @@ public class TeleOp extends OpMode {
         }
 
 
+
         drive.control(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         intake.update();
         launcher.update();
         transfer.update();
+        qoL.update();
 
         telemetry.addData("Target Shooter RPM", launcher.getTargetRPM());
         telemetry.addData("Shooter RPM", launcher.getShooterRPM());
@@ -133,6 +138,14 @@ public class TeleOp extends OpMode {
         telemetry.addLine("Circle = Shoot ball");
         telemetry.addLine("Square = increase RPM");
         telemetry.addLine("Triangle = decrease RPM");
+        telemetry.addData("KP value", Configuration.SHOOTER_KP);
+        telemetry.addData("KI value", Configuration.SHOOTER_KI);
+        telemetry.addData("KD value", Configuration.SHOOTER_KD);
+        telemetry.addData("KF value", Configuration.SHOOTER_KF);
+
+
+
+
 
 
         telemetry.update();

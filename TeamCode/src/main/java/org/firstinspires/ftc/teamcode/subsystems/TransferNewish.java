@@ -18,8 +18,9 @@ public class TransferNewish {
         transferMotor.setPower(0);
     }
 
-    public void requestPower(double power) {
-        requestedPower = Math.max(-1.0, Math.min(1.0, power));
+    public void requestPower(double power)
+    {
+       requestedPower = Math.max(-1.0, Math.min(1.0, power));
     }
 
     public void update() {

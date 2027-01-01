@@ -27,8 +27,8 @@ public class Shooter {
     private final ElapsedTime revTimeoutTimer = new ElapsedTime();
 
     private static final double SHOOTER_TICKS_PER_REV = 384.5;
-    private static final double RPM_TOLERANCE = 15.0;
-    private static final double RPM_STEP = 5;
+    private static final double RPM_TOLERANCE = 3.0;
+    private static final double RPM_STEP = 0.5;
     private double targetRPM =  Configuration.SHOOTER_OPTIMAL_RPM ; // Configuration.SHOOTER_OPTIMAL_RPM;
 
     public Servo gateServo;
@@ -87,6 +87,8 @@ public class Shooter {
     }
 
     public void updateLauncherState() {
+
+        targetRPM =  Configuration.SHOOTER_DEBUGGING_RPM;
         switch (Trackables.state) {
             case DEFAULT:
                 if (shooterMotor.getPower() != 0) {

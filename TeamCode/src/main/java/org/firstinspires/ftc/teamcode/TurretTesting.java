@@ -46,9 +46,9 @@ public class TurretTesting extends OpMode {
 
         if (!shooter.isAutoAimEnabled()) {
             if(gamepad1.left_bumper){
-                shooter.setTurretAngle(Math.min(shooter.getCurrentTurretAngle() + 4.5, 140));
+                shooter.setTurretAngle(Math.min(shooter.getCurrentTurretAngle() + 6.75, 140));
             }else if(gamepad1.right_bumper){
-                shooter.setTurretAngle(Math.max(shooter.getCurrentTurretAngle() - 4.5, -140));
+                shooter.setTurretAngle(Math.max(shooter.getCurrentTurretAngle() - 6.75, -140));
             }
         } else
         {

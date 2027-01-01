@@ -15,6 +15,7 @@ public class Configuration {
     public static double SHOOTER_KF = .5;
     public static double SHOOTER_TEST_COEFF = .6;
     public static double SHOOTER_OPTIMAL_RPM =  260;
+    public static double SHOOTER_DEBUGGING_RPM = 260;
 
     public static double SHOOTER_SERVO_OPEN_POS = .35;
     public static double SHOOTER_SERVO_CLOSE_POS = 0.15;
@@ -25,7 +26,7 @@ public class Configuration {
 
     // Intake
     public static double INTAKE_MAX_POWER = 0.9;
-    public static double INTAKE_POWER = .75;
+    public static double INTAKE_POWER = 0.75;
     public static double INTAKE_POWER_INCREMENT = 0.05;
 
     // General TeleOp
@@ -37,10 +38,10 @@ public class Configuration {
 
     //Lights
 
-    public static final double PURPLE_LED_POS = .3;
+    public static final double PURPLE_LED_POS = .656;
     public static final double BLUE_LED_POS = .4;
 
-    public static final double RED_LED_POS = .73;
+    public static final double RED_LED_POS = .29;
 
     public static final double GREEN_LED_POS = .5;
 
